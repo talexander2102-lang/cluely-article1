@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cluely vs. Otter.ai vs. Fireflies: The AI Meeting Assistant Comparison Nobody Is Being Honest About</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f1ea;
+    --cream: #ede8df;
+    --accent: #c8401a;
+    --muted: #6b6560;
+    --rule: #d4cec4;
+    --highlight: #fff3cd;
+    --serif: 'Source Serif 4', Georgia, serif;
+    --display: 'Playfair Display', Georgia, serif;
+  }
+
+  html { font-size: 18px; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    border-bottom: 1px solid var(--rule);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--paper);
+  }
+  .site-header .logo {
+    font-family: var(--display);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .site-header .meta-line {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4rem 2rem 2rem;
+    border-bottom: 3px double var(--rule);
+  }
+
+  .kicker {
+    font-family: var(--serif);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .kicker::after {
+    content: '';
+    display: inline-block;
+    height: 1px;
+    width: 40px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    font-weight: 900;
+    margin-bottom: 1.4rem;
+    letter-spacing: -0.01em;
+  }
+
+  .dek {
+    font-size: 1.15rem;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 300;
+    max-width: 620px;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .byline-block {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--rule);
+  }
+  .byline-block .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-size: 0.85rem;
+    color: white;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .byline-block .byline-text {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .byline-block .byline-text strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ── ARTICLE BODY ── */
+  article {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+
+  /* Drop cap */
+  article > p:first-of-type::first-letter {
+    font-family: var(--display);
+    font-size: 4.2rem;
+    font-weight: 900;
+    line-height: 0.8;
+    float: left;
+    margin-right: 0.12em;
+    margin-top: 0.08em;
+    color: var(--accent);
+  }
+
+  p {
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    font-size: 1.05rem;
+  }
+
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+
+  h2 {
+    font-family: var(--display);
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin: 3rem 0 1rem;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  h3 {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 2.4rem 0 0.8rem;
+  }
+
+  /* Pull quote */
+  blockquote {
+    margin: 2.5rem 0;
+    padding: 1.5rem 2rem;
+    border-left: 4px solid var(--accent);
+    background: var(--cream);
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.72rem;
+    font-style: normal;
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Comparison table */
+  .comparison-wrap {
+    margin: 2.5rem 0;
+    overflow-x: auto;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: white;
+  }
+  thead tr {
+    background: var(--ink);
+    color: white;
+  }
+  thead th {
+    padding: 0.85rem 1.1rem;
+    text-align: left;
+    font-family: var(--serif);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+  }
+  thead th:first-child { border-right: 1px solid rgba(255,255,255,0.15); }
+  tbody tr:nth-child(even) { background: var(--paper); }
+  tbody tr:nth-child(odd) { background: white; }
+  tbody td {
+    padding: 0.8rem 1.1rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  tbody td:first-child {
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    color: var(--ink);
+    border-right: 1px solid var(--rule);
+  }
+  .win { color: #2a7a2a; font-weight: 600; }
+  .lose { color: #a33; }
+  .mid { color: var(--muted); }
+
+  /* Verdict cards */
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .verdict-card {
+    padding: 1.4rem;
+    border: 1px solid var(--rule);
+    background: white;
+    border-top: 3px solid var(--accent);
+  }
+  .verdict-card .tool-name {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .verdict-card .tool-tag {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  .verdict-card p {
+    font-size: 0.85rem;
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* Highlight box */
+  .callout {
+    background: var(--highlight);
+    border: 1px solid #e8d88a;
+    padding: 1.4rem 1.6rem;
+    margin: 2.5rem 0;
+    border-radius: 2px;
+    font-size: 0.92rem;
+  }
+  .callout strong {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Section divider */
+  .divider {
+    text-align: center;
+    margin: 3rem 0;
+    color: var(--muted);
+    letter-spacing: 0.4em;
+    font-size: 0.8rem;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 2.5rem 0;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 3px double var(--rule);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    html { font-size: 16px; }
+    .hero, article { padding-left: 1.2rem; padding-right: 1.2rem; }
+    .site-header { padding: 0.8rem 1.2rem; }
+    .verdict-grid { grid-template-columns: 1fr; }
+    blockquote { padding: 1.1rem 1.2rem; font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <span class="logo">The Practical AI Stack</span>
+  <span class="meta-line">April 2026 &nbsp;·&nbsp; Tools &amp; Comparisons</span>
+</header>
+
+<div class="hero">
+  <div class="kicker">AI Meeting Assistants</div>
+
+  <h1>Cluely vs. Otter.ai vs. Fireflies: The Comparison Nobody Is Being Honest About</h1>
+
+  <p class="dek">These three tools keep showing up in the same search results, but they don't do the same thing. Here's how to actually tell them apart — and which one belongs in your workflow.</p>
+
+  <div class="byline-block">
+    <div class="avatar">S</div>
+    <div class="byline-text">
+      <strong>Staff Writer</strong><br>
+      April 25, 2026 &nbsp;·&nbsp; 9 min read
+    </div>
+  </div>
+</div>
+
+<article>
+
+  <p>Every week, someone in a sales Slack or a founder Discord asks some version of the same question: <em>"Should I use Cluely or Otter or Fireflies?"</em> And every week, someone responds with a comparison that gets the answer completely wrong — because they're comparing tools that are trying to solve fundamentally different problems.</p>
+
+  <p>Here's the honest version: <strong>Cluely, Otter.ai, and Fireflies are not competing for the same job.</strong> They sit at completely different points in the meeting lifecycle, and lumping them together is like asking whether you should use a GPS or a dashcam. Both belong in your car. Neither replaces the other.</p>
+
+  <p>That said, there's real nuance within this. Otter and Fireflies overlap more than their marketing teams would like to admit. And Cluely has gone through enough pivots in the last year that the version you might have dismissed in 2025 is not the product that exists today. So let's actually break it down.</p>
+
+  <h2>The Core Distinction: During vs. After</h2>
+
+  <p>Before you compare features, pricing, or accuracy numbers, you need to understand where each tool operates in time. This single distinction shapes everything else.</p>
+
+  <p><strong>Cluely works during the meeting.</strong> It sits invisibly on your screen — not visible in screen shares, not showing up in the participant list — and provides real-time AI assistance as the conversation unfolds. Suggested responses. Live note capture. Relevant context pulled from your uploaded documents. It's a co-pilot model: the AI watches and listens alongside you, whispering in your ear.</p>
+
+  <p><strong>Otter.ai and Fireflies work after the meeting.</strong> Both tools record, transcribe, and produce structured summaries once the call ends. Otter leans toward live collaboration — participants can see a shared transcript in real time — while Fireflies focuses more on post-meeting intelligence, analytics, and routing meeting data into CRMs and other tools.</p>
+
+  <blockquote>
+    "Meeting notes have been a proven, very sticky AI use case. The only problem is they're all post-call. You want to look back at them in the middle of a meeting — and that is what we offer."
+    <cite>— Roy Lee, Cluely CEO, TechCrunch, 2025</cite>
+  </blockquote>
+
+  <p>This is what Cluely is actually selling. Not transcription — it has that too, but so does everyone. What it's selling is <em>in-call intelligence</em>. That's a genuinely different product category, and it's worth taking seriously on its own terms before deciding it's not for you.</p>
+
+  <div class="divider">· · ·</div>
+
+  <h2>What Each Tool Actually Does Well</h2>
+
+  <h3>Cluely</h3>
+
+  <p>Cluely has had a noisy twelve months. It launched in April 2025 with a marketing campaign built around "cheat on everything," accumulated $20.3 million in funding including a Series A from Andreessen Horowitz, and spent much of 2025 pivoting away from its controversy-first positioning toward something more enterprise-ready. By late 2025, the cheating language was gone from the website. By early 2026, it was repositioning squarely as an AI meeting assistant competing with Otter and Fireflies.</p>
+
+  <p>Strip away the history and the hype, and the core product does something specific well: <strong>it gives you usable information at the moment you need it, not thirty minutes later when you're writing the follow-up email.</strong></p>
+
+  <p>The mechanics are straightforward. Cluely monitors your screen and audio using an overlay that doesn't appear in recordings or screen shares. It transcribes the conversation in real time, surfaces relevant document snippets when topics come up, suggests responses to questions, and flags objections with talking points. After the call, it generates summaries and drafts follow-up emails — which puts it in direct overlap with Otter and Fireflies on the back end, even if the front end is different.</p>
+
+  <p>Where it genuinely earns its seat at the table is for sales calls and high-stakes client conversations. A sales rep who can pull a competitor comparison or a pricing detail without switching windows — and without the client noticing any friction — is measurably more effective. That's not cheating. That's just preparation meeting execution.</p>
+
+  <p>The honest caveats: independent testing in 2025 found response delays ranging from 5 to 90 seconds in some scenarios, and suggestion quality degrades in fast, overlapping conversations. The product has improved since those early reviews, but anyone telling you Cluely is flawless in a chaotic multi-speaker call is either working there or hasn't stress-tested it.</p>
+
+  <h3>Otter.ai</h3>
+
+  <p>Otter is the veteran. It's been in the AI transcription space longer than most of its current competitors, and its core strength remains live transcription quality and in-meeting collaboration. The OtterPilot feature joins your call and gives every participant access to a shared, scrollable transcript in real time — which is useful if you have teammates following along remotely, or if you frequently need to reference something said ten minutes ago without interrupting the speaker.</p>
+
+  <p>The 2026 version of Otter has expanded significantly. It captures slides shared during screen shares and inserts them directly into the transcript at the moment they appeared. Otter AI Chat lets you ask natural language questions about your meeting history — "What did the team decide about the Q3 budget?" — and get a synthesized answer across multiple past meetings. Its new MCP Server integration even lets AI tools like Claude query your Otter archive directly, which is a genuinely forward-thinking move.</p>
+
+  <p>Where Otter falls short is integration depth. If your workflow involves pushing meeting insights into Salesforce, HubSpot, Asana, or Jira automatically, Otter requires more manual effort than Fireflies to get there. It's designed more as a destination — a place you go to read and search your meeting history — than as a pipeline that feeds structured data downstream.</p>
+
+  <p>Pricing: free tier includes 300 minutes per month with a 30-minute per-meeting cap. Pro runs around $8.33 per user per month billed annually. Competitive for what you get.</p>
+
+  <h3>Fireflies.ai</h3>
+
+  <p>If Otter is the reading room and Cluely is the co-pilot, Fireflies is the operations layer. It transcribes everything — across Zoom, Google Meet, Teams, Webex, and more — but its real differentiation is what it does with the transcript afterward. With 50+ native integrations and Zapier compatibility, Fireflies can automatically log action items to Asana, sync call summaries to Salesforce, send highlights to Slack, and route recordings to Dropbox, all without anyone touching a keyboard.</p>
+
+  <p>Its AI assistant, AskFred — now Perplexity-powered — lets you query your full meeting archive and even trigger real-time web searches during calls. The analytics layer offers sentiment tracking, speaker statistics, and deal insights that matter for revenue teams evaluating call performance at scale. It hit unicorn status in June 2025 and now serves over 20 million users at 75% of Fortune 500 companies, which tells you something about where enterprise procurement is landing.</p>
+
+  <p>The tradeoff: Fireflies is a data router, not a synthesis engine. It captures meetings and distributes the output, but it doesn't connect that output to your email threads, Slack channels, or project timelines in a holistic way. You still stitch context together manually across channels. For teams running high-volume structured workflows — especially sales orgs where CRM hygiene is non-negotiable — it's exceptional. For smaller teams that want a more integrated second brain, it can feel like overkill with gaps.</p>
+
+  <p>Pricing: Pro at $10 per user per month is the most affordable paid tier in this comparison. Business at $19 per user per month opens up CRM integrations. Enterprise on request.</p>
+
+  <div class="divider">· · ·</div>
+
+  <h2>Head-to-Head: The Honest Breakdown</h2>
+
+  <div class="comparison-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Cluely</th>
+          <th>Otter.ai</th>
+          <th>Fireflies.ai</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>When it works</td>
+          <td><span class="win">During the call</span></td>
+          <td class="mid">During + after</td>
+          <td class="mid">After the call</td>
+        </tr>
+        <tr>
+          <td>Real-time suggestions</td>
+          <td><span class="win">Yes — core feature</span></td>
+          <td><span class="lose">No</span></td>
+          <td><span class="lose">No</span></td>
+        </tr>
+        <tr>
+          <td>Invisible to others</td>
+          <td><span class="win">Yes — no bot joins</span></td>
+          <td class="mid">Bot visible to all</td>
+          <td class="mid">Bot visible to all</td>
+        </tr>
+        <tr>
+          <td>Transcription quality</td>
+          <td class="mid">Good (85–90%)</td>
+          <td><span class="win">Strong, pioneer</span></td>
+          <td><span class="win">Strong, 100+ langs</span></td>
+        </tr>
+        <tr>
+          <td>CRM / app integrations</td>
+          <td class="mid">Basic (Salesforce, HubSpot)</td>
+          <td class="mid">Limited depth</td>
+          <td><span class="win">50+ native integrations</span></td>
+        </tr>
+        <tr>
+          <td>Post-meeting summaries</td>
+          <td class="mid">Yes</td>
+          <td><span class="win">Yes, strong</span></td>
+          <td><span class="win">Yes, strongest</span></td>
+        </tr>
+        <tr>
+          <td>Cross-meeting search</td>
+          <td class="mid">Limited</td>
+          <td><span class="win">Yes + MCP server</span></td>
+          <td><span class="win">Yes — AskFred (Perplexity)</span></td>
+        </tr>
+        <tr>
+          <td>Analytics / coaching</td>
+          <td class="mid">Win rate, basic</td>
+          <td class="mid">Basic</td>
+          <td><span class="win">Sentiment, speaker stats, deal insights</span></td>
+        </tr>
+        <tr>
+          <td>Free tier</td>
+          <td class="mid">Limited (25 mtgs/mo)</td>
+          <td class="mid">300 min/month</td>
+          <td><span class="win">Most generous</span></td>
+        </tr>
+        <tr>
+          <td>Starting paid price</td>
+          <td class="mid">Not publicly listed</td>
+          <td class="mid">$8.33/user/mo</td>
+          <td><span class="win">$10/user/mo (Pro)</span></td>
+        </tr>
+        <tr>
+          <td>Best fit</td>
+          <td>Sales, high-stakes calls</td>
+          <td>Live collab, general biz</td>
+          <td>CRM-driven teams, ops</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>The one thing most comparisons miss</strong>
+    Cluely and the other two aren't in the same product category. Comparing Cluely to Otter on transcription quality is like comparing a live sports commentator to a highlight reel editor. Both are good at their jobs. They just have different jobs.
+  </div>
+
+  <h2>Who Should Use What</h2>
+
+  <p>If you need a quick answer before you go research everything yourself, here's the matrix that actually matters:</p>
+
+  <div class="verdict-grid">
+    <div class="verdict-card">
+      <div class="tool-name">Cluely</div>
+      <div class="tool-tag">Best for live performance</div>
+      <p>Sales reps, account executives, consultants, anyone where <em>what you say in the next fifteen seconds</em> is directly tied to revenue or outcomes. The real-time overlay is the product. Everything else is secondary.</p>
+    </div>
+    <div class="verdict-card">
+      <div class="tool-name">Otter.ai</div>
+      <div class="tool-tag">Best for team alignment</div>
+      <p>Teams that need shared, searchable meeting records and want participants to collaborate on a live transcript. Journalists, researchers, and managers who need to look up what was said two weeks ago will use this daily.</p>
+    </div>
+    <div class="verdict-card">
+      <div class="tool-name">Fireflies.ai</div>
+      <div class="tool-tag">Best for workflow automation</div>
+      <p>Revenue teams, ops leads, anyone who needs meeting output to automatically flow into Salesforce, HubSpot, Asana, or Slack without manual work. If you care about CRM hygiene and meeting analytics at scale, this is your tool.</p>
+    </div>
+  </div>
+
+  <p>The cleanest setup for a sales team in 2026 is probably Cluely during the call and Fireflies for post-call CRM automation — they're genuinely complementary. For a general business team that just needs reliable notes and doesn't have a CRM obsession, Otter handles both ends well enough without adding another tool to the stack.</p>
+
+  <div class="divider">· · ·</div>
+
+  <h2>The Elephant in the Room</h2>
+
+  <p>You cannot write an honest Cluely comparison in 2026 without acknowledging the company's turbulent year. The "cheat on everything" positioning attracted real scrutiny — from HR professionals, proctoring services, and eventually Cluely's own investors — and the rebrand to a standard AI meeting assistant is still relatively fresh. Some organizations have internal policies against invisible AI tools on calls, and depending on your jurisdiction, recording a conversation without all-party consent has legal implications that no AI tool will protect you from.</p>
+
+  <p>These are real considerations. They don't make Cluely a bad product. They make Cluely a product you should deploy thoughtfully, with clear internal guidelines about where and how it's used.</p>
+
+  <p>What's worth noting is that the core technology — a real-time overlay that monitors screen content and audio to provide live assistance — is not going away. Whether it's Cluely or one of its open-source clones or the next well-funded entrant in the category, this form factor solves a real problem. The discomfort people feel about it is mostly discomfort about transparency, not about the tool itself. Used openly on a sales call where both parties know an AI is assisting, it's straightforwardly useful. The edge cases are in the gray areas: proctored environments, job interviews, situations where you have a reasonable duty to be assessed independently.</p>
+
+  <p>Cluely itself has moved away from marketing those gray areas. The current product positioning is squarely in the defensible zone — sales, meetings, client calls — which is where the enterprise revenue actually lives anyway.</p>
+
+  <h2>The Bottom Line</h2>
+
+  <p>Stop asking which one is better. Ask which problem you're actually trying to solve.</p>
+
+  <p>If your problem is <em>I freeze up under pressure and lose deals I should be winning</em>, Cluely is worth trying. If your problem is <em>our meetings produce no documentation and nothing gets followed up</em>, Otter or Fireflies solves that cleanly. If your problem is <em>our CRM is always out of date because reps hate logging calls</em>, Fireflies with CRM sync is probably the most direct solution you'll find.</p>
+
+  <p>The AI meeting assistant market has matured fast. Three years ago, "AI notetaker" meant a clunky bot that joined your Zoom and produced a garbled transcript. Today, you have tools that offer real-time coaching, cross-meeting intelligence, sentiment analysis, and automatic CRM sync. The category genuinely got good. The challenge now isn't finding a capable tool — it's matching the right architecture to the right workflow.</p>
+
+  <p>Pick based on what happens in the room, not what shows up in a comparison blog headline.</p>
+
+  <hr>
+
+  <p style="font-size: 0.82rem; color: var(--muted); font-style: italic;">Pricing and feature details are accurate as of April 2026. Enterprise tiers and custom contracts vary. Always verify directly with each vendor before purchasing.</p>
+
+</article>
+
+<footer>
+  © 2026 The Practical AI Stack &nbsp;·&nbsp; Written for informational purposes. No sponsored placement.
+</footer>
+
+</body>
+</html>
